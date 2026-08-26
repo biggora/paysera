@@ -61,6 +61,18 @@ console.log(order.checkout_url ?? order.payment_url ?? order.redirect_url);
 const sameOrder = await paysera.orders.read(order.id!);
 ```
 
+## First Payment Smoke
+
+Use this checklist when wiring a new integration or verifying credentials in a non-production environment:
+
+1. Set `PAYSERA_CLIENT_ID`, `PAYSERA_CLIENT_SECRET`, and any environment-specific `PAYSERA_BASE_URL` / `PAYSERA_TOKEN_URL` values from Paysera.
+2. Create a minimal EUR order with `success_url`, `cancel_url`, and `webhook_url`.
+3. Store your local order id and the returned Paysera `order.id`, then redirect the buyer to `checkout_url`, `payment_url`, or `redirect_url`.
+4. On the webhook route, preserve the raw body and call `parseWebhookEvent(rawBody)` before updating local order state.
+5. Read the order or payment from Paysera before fulfillment so redirects and webhooks cannot mark an order paid by themselves.
+
+If the redirect returns before your webhook route receives a terminal event, keep the checkout page in a pending state and reconcile from the server.
+
 ## Payments And Refunds
 
 ```ts
