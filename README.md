@@ -1,6 +1,7 @@
 # @biggora/paysera
 
 [![npm version](https://img.shields.io/npm/v/@biggora/paysera.svg)](https://www.npmjs.com/package/@biggora/paysera)
+[![npm downloads](https://img.shields.io/npm/dw/%40biggora%2Fpaysera.svg)](https://www.npmjs.com/package/@biggora/paysera)
 [![Unit Tests](https://github.com/biggora/paysera/actions/workflows/unit-tests.yml/badge.svg)](https://github.com/biggora/paysera/actions/workflows/unit-tests.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
@@ -41,6 +42,20 @@ const paysera = createPayseraClient({
   tokenUrl: process.env.PAYSERA_TOKEN_URL,
 });
 ```
+
+## API Reference
+
+### Client options
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `clientId` | `string` | required | Paysera OAuth client ID. |
+| `clientSecret` | `string` | required | Paysera OAuth client secret. |
+| `baseUrl` | `string` | `https://api.paysera.com/checkout/v3/` | Checkout API base URL. |
+| `tokenUrl` | `string` | `https://api.paysera.com/oauth/token` | OAuth token endpoint. |
+| `timeoutMs` | `number` | `30000` | Request timeout in milliseconds. |
+
+The client exposes `orders`, `payments`, `refunds`, and `webhooks` resources, plus `getAccessToken()`, `clearAccessToken()`, and the typed low-level `request()` method.
 
 ## Orders
 
@@ -170,3 +185,11 @@ npm test
 npm run typecheck
 npm run build
 ```
+
+## Contributing
+
+Bug reports and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for bug-report details, pull-request expectations, code style, and validation commands.
+
+## License
+
+[MIT](LICENSE)
