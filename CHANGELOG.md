@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.4 - 2026-12-10
+
+- Remediated remaining development dependency vulnerabilities and synchronized compatible dependency versions.
+
+## 1.0.3 - 2026-08-12
+
+- Updated development dependency metadata and release tooling.
+
 ## 1.0.2 - 2026-06-30
 
 - Remediated SDK development dependency advisories, including the multer override update.
