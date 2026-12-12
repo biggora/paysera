@@ -54,6 +54,7 @@ const paysera = createPayseraClient({
 | `baseUrl` | `string` | `https://api.paysera.com/checkout/v3/` | Checkout API base URL. |
 | `tokenUrl` | `string` | `https://api.paysera.com/oauth/token` | OAuth token endpoint. |
 | `timeoutMs` | `number` | `30000` | Request timeout in milliseconds. |
+| `fetch` | `FetchLike` | `globalThis.fetch` | Optional custom fetch implementation. |
 
 The client exposes `orders`, `payments`, `refunds`, and `webhooks` resources, plus `getAccessToken()`, `clearAccessToken()`, and the typed low-level `request()` method.
 
