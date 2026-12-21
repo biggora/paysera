@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.5 - 2026-12-21
+
+- Synchronized dependency ranges and refreshed the lockfile.
+
 ## 1.0.4 - 2026-12-10
 
 - Remediated remaining development dependency vulnerabilities and synchronized compatible dependency versions.
